@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="bi bi-capsule me-2"></i>Medicine Schedule</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-people-fill me-2"></i>Select Elderly Member</label>
+                        {{ form.elder }}
+                        {% if form.elder.errors %}<div class="invalid-feedback d-block">{{ form.elder.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-capsule me-2"></i>Medicine Name</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}<div class="invalid-feedback d-block">{{ form.name.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-droplet-half me-2"></i>Dosage</label>
+                        {{ form.dosage }}
+                        <small class="text-muted d-block">e.g., 1 tablet, 5ml, 2 capsules</small>
+                        {% if form.dosage.errors %}<div class="invalid-feedback d-block">{{ form.dosage.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-hourglass-split me-2"></i>Time to Take</label>
+                        {{ form.time }}
+                        {% if form.time.errors %}<div class="invalid-feedback d-block">{{ form.time.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-info-circle me-2"></i>Instructions</label>
+                        {{ form.instructions }}
+                        <small class="text-muted d-block">e.g., Take with water, After meals</small>
+                        {% if form.instructions.errors %}<div class="invalid-feedback d-block">{{ form.instructions.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form.active }}
+                        <label class="form-check-label">
+                            <i class="bi bi-check-circle me-2"></i>Mark as Active
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning btn-lg w-100 mb-2 text-dark">
+                        <i class="bi bi-check-circle me-2"></i>Save Schedule
+                    </button>
+                    <a href="{% url 'medicine_list' %}" class="btn btn-outline-secondary btn-lg w-100">
+                        <i class="bi bi-arrow-left me-2"></i>Back
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h2><i class="bi bi-capsule me-2"></i>Medicine Schedule</h2>
+        <a class="btn btn-primary" href="{% url 'medicine_add' %}">
+            <i class="bi bi-plus-circle me-1"></i>Add Medicine
+        </a>
+    </div>
+</div>
+
+{% if medicines %}
+    <div class="row">
+        {% for medicine in medicines %}
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">{{ medicine.name }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2">
+                            <i class="bi bi-person me-2"></i>
+                            <strong>Patient:</strong> {{ medicine.elder.name }}
+                        </p>
+                        <p class="mb-2">
+                            <i class="bi bi-hourglass-split me-2"></i>
+                            <strong>Time:</strong> {{ medicine.time|time:'H:i' }}
+                        </p>
+                        <p class="mb-2">
+                            <i class="bi bi-droplet-half me-2"></i>
+                            <strong>Dosage:</strong> {{ medicine.dosage }}
+                        </p>
+                        {% if medicine.instructions %}
+                            <p class="mb-2 text-muted small">
+                                <i class="bi bi-chat me-1"></i>{{ medicine.instructions|truncatechars:50 }}
+                            </p>
+                        {% endif %}
+                        <div class="mt-3">
+                            {% if medicine.active %}
+                                <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary"><i class="bi bi-dash-circle me-1"></i>Inactive</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <a class="btn btn-sm btn-outline-secondary w-100" href="{% url 'medicine_edit' medicine.pk %}">
+                            <i class="bi bi-pencil me-1"></i>Edit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info text-center py-5">
+        <i class="bi bi-capsule" style="font-size: 2.5rem;"></i>
+        <p class="mt-3 mb-0">No medicine schedules configured. <a href="{% url 'medicine_add' %}">Add a medicine</a> to get started.</p>
+    </div>
+{% endif %}
+{% endblock %}

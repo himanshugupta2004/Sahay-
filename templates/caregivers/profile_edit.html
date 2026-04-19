@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Your Profile</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-briefcase me-2"></i>Years of Experience</label>
+                        {{ form.experience }}
+                        {% if form.experience.errors %}<div class="invalid-feedback d-block">{{ form.experience.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-heart me-2"></i>Skills (comma-separated)</label>
+                        {{ form.skills }}
+                        <small class="text-muted d-block">e.g., Nursing, Mobility Support, Wound Care</small>
+                        {% if form.skills.errors %}<div class="invalid-feedback d-block">{{ form.skills.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-cash-coin me-2"></i>Price per Day (₹)</label>
+                        {{ form.price_per_day }}
+                        {% if form.price_per_day.errors %}<div class="invalid-feedback d-block">{{ form.price_per_day.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-calendar-check me-2"></i>Availability</label>
+                        {{ form.availability }}
+                        <small class="text-muted d-block">e.g., Morning Shift, Evening Shift, Flexible</small>
+                        {% if form.availability.errors %}<div class="invalid-feedback d-block">{{ form.availability.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label"><i class="bi bi-chat-dots me-2"></i>Bio/About You</label>
+                        {{ form.bio }}
+                        <small class="text-muted d-block">Tell families about your experience and approach</small>
+                        {% if form.bio.errors %}<div class="invalid-feedback d-block">{{ form.bio.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mb-2">
+                        <i class="bi bi-check-circle me-2"></i>Save Profile
+                    </button>
+                    <a href="{% url 'caregiver_dashboard' %}" class="btn btn-outline-secondary btn-lg w-100">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

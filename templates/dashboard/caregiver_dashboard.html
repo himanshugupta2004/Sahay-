@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Profile Card -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold; margin-right: 2rem;">
+                            {{ user.first_name|first|upper|default:'C' }}
+                        </div>
+                        <div>
+                            <h2 class="mb-2">{{ user.get_full_name|default:user.username }}</h2>
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-briefcase me-1"></i>{{ profile.experience }} years experience
+                            </p>
+                            <p class="mb-0">
+                                <span class="badge {{ profile.verified|yesno:'bg-success,bg-warning' }}">
+                                    <i class="bi {{ profile.verified|yesno:'bi-check-circle,bi-exclamation-circle' }} me-1"></i>
+                                    {{ profile.verified|yesno:'Verified,Pending Verification' }}
+                                </span>
+                                <span class="badge bg-info ms-2">
+                                    <i class="bi bi-star-fill me-1"></i>{{ profile.rating|floatformat:1 }}/5
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    <a href="{% url 'caregiver_profile_edit' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-pencil-square me-1"></i>Edit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats -->
+<div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-number text-primary">{{ requests|length }}</div>
+            <div class="stat-label">Booking Requests</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-number text-success">{{ requests|dictsort:'status'|length }}</div>
+            <div class="stat-label">Active Bookings</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-number text-warning">{{ profile.experience }}</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-number text-info">₹{{ profile.price_per_day }}</div>
+            <div class="stat-label">Price per Day</div>
+        </div>
+    </div>
+</div>
+
+<!-- Booking Requests -->
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-calendar-check me-2"></i>Booking Requests</h5>
+    </div>
+    <div class="card-body p-0">
+        {% if requests %}
+            <div class="list-group list-group-flush">
+                {% for booking in requests %}
+                    <div class="list-group-item">
+                        <div class="row align-items-center mb-2">
+                            <div class="col-md-6">
+                                <h6 class="mb-1">{{ booking.user.get_full_name|default:booking.user.username }}</h6>
+                                <small class="text-muted d-block">
+                                    <i class="bi bi-calendar3 me-1"></i>{{ booking.start_date }} to {{ booking.end_date }}
+                                </small>
+                                <small class="text-muted d-block">
+                                    <i class="bi bi-tag me-1"></i>{{ booking.get_booking_type_display }}
+                                </small>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <span class="badge bg-secondary">{{ booking.get_status_display }}</span>
+                                    {% if booking.status == 'pending' %}
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'respond_booking' booking.id 'accept' %}" class="btn btn-success">
+                                                <i class="bi bi-check-circle me-1"></i>Accept
+                                            </a>
+                                            <a href="{% url 'respond_booking' booking.id 'reject' %}" class="btn btn-danger">
+                                                <i class="bi bi-x-circle me-1"></i>Reject
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% if booking.notes %}
+                            <small class="text-muted d-block mt-2 p-2 bg-light rounded">
+                                <i class="bi bi-chat me-1"></i><strong>Notes:</strong> {{ booking.notes }}
+                            </small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-inbox" style="font-size: 2.5rem;"></i>
+                <p class="mt-2 mb-0">No booking requests at the moment.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

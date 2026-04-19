@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0"><i class="bi bi-person-plus me-2"></i>Add Elderly Profile</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-person me-2"></i>Name</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}<div class="invalid-feedback d-block">{{ form.name.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-calendar-event me-2"></i>Age</label>
+                        {{ form.age }}
+                        {% if form.age.errors %}<div class="invalid-feedback d-block">{{ form.age.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-heart-pulse me-2"></i>Medical Condition</label>
+                        {{ form.medical_condition }}
+                        <small class="text-muted d-block">e.g., Diabetes, Hypertension, Arthritis</small>
+                        {% if form.medical_condition.errors %}<div class="invalid-feedback d-block">{{ form.medical_condition.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label"><i class="bi bi-chat-dots me-2"></i>Additional Notes</label>
+                        {{ form.notes }}
+                        <small class="text-muted d-block">Any special requirements or care notes</small>
+                        {% if form.notes.errors %}<div class="invalid-feedback d-block">{{ form.notes.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-info btn-lg w-100 text-white mb-2">
+                        <i class="bi bi-check-circle me-2"></i>Save Profile
+                    </button>
+                    <a href="{% url 'elder_list' %}" class="btn btn-outline-secondary btn-lg w-100">
+                        <i class="bi bi-arrow-left me-2"></i>Back
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

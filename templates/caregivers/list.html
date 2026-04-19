@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4" data-aos="fade-up">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h2><i class="bi bi-person-heart me-2"></i>Find Your Caregiver</h2>
+        <a href="{% url 'user_dashboard' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-speedometer2 me-1"></i>My Dashboard</a>
+    </div>
+
+    <!-- Filter Card -->
+    <div class="card mb-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-3 col-sm-6">
+                    <label class="form-label"><i class="bi bi-briefcase me-1"></i>Experience (years)</label>
+                    <input name="experience" class="form-control" type="number" placeholder="Min. experience" value="{{ request.GET.experience }}" min="0" />
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <label class="form-label"><i class="bi bi-heart me-1"></i>Skills</label>
+                    <input name="skills" class="form-control" type="text" placeholder="e.g., Nursing" value="{{ request.GET.skills }}" />
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <label class="form-label"><i class="bi bi-calendar-check me-1"></i>Availability</label>
+                    <input name="availability" class="form-control" type="text" placeholder="Morning/Evening" value="{{ request.GET.availability }}" />
+                </div>
+                <div class="col-md-3 col-sm-6 d-flex align-items-end">
+                    <button class="btn btn-primary w-100"><i class="bi bi-search me-1"></i>Filter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Caregivers Grid -->
+<div class="row">
+    {% for caregiver in caregivers %}
+        <div class="col-md-4 col-sm-6 mb-4" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0 }}00">
+            <div class="caregiver-card h-100">
+                <div class="caregiver-card-avatar">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ caregiver.user.username }}" alt="{{ caregiver.user.get_full_name }}">
+                </div>
+                <h5 class="mb-2">{{ caregiver.user.get_full_name|default:caregiver.user.username }}</h5>
+                <p class="text-muted small mb-3">{{ caregiver.bio|truncatechars:80 }}</p>
+
+                <div class="mb-3 text-center">
+                    <span class="badge badge-primary"><i class="bi bi-briefcase-fill me-1"></i>{{ caregiver.experience }} yrs</span>
+                    <span class="badge badge-success"><i class="bi bi-star-fill me-1"></i>{{ caregiver.rating|floatformat:1 }}/5</span>
+                </div>
+
+                <p class="small mb-2">
+                    <strong><i class="bi bi-heart me-1 text-danger"></i>Skills:</strong> {{ caregiver.skills|truncatechars:40 }}
+                </p>
+                <p class="small mb-3">
+                    <strong><i class="bi bi-clock me-1"></i>Availability:</strong> {{ caregiver.availability|truncatechars:40|default:'Flexible' }}
+                </p>
+
+                <p class="mb-3">
+                    <span class="h5 text-primary">₹{{ caregiver.price_per_day }}</span>
+                    <span class="small text-muted">/day</span>
+                </p>
+
+                <a href="{% url 'caregiver_detail' caregiver.pk %}" class="btn btn-primary btn-sm w-100">
+                    <i class="bi bi-eye me-1"></i>View Profile
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center py-5" data-aos="fade-in">
+                <i class="bi bi-search me-2"></i>
+                <strong>No caregivers found</strong> matching your filters. Try adjusting your search criteria.
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- Scroll to Top Button -->
+<button class="scroll-to-top" id="scrollToTop">
+    <i class="bi bi-chevron-up"></i>
+</button>
+{% endblock %}

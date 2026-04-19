@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header">Booking Detail</div>
+    <div class="card-body">
+        <h4>{{ booking.caregiver.user.get_full_name|default:booking.caregiver.user.username }}</h4>
+        <p><strong>Start:</strong> {{ booking.start_date }}</p>
+        <p><strong>End:</strong> {{ booking.end_date }}</p>
+        <p><strong>Type:</strong> {{ booking.get_booking_type_display }}</p>
+        <p><strong>Status:</strong> {{ booking.get_status_display }}</p>
+        <p><strong>Notes:</strong> {{ booking.notes|default:'None' }}</p>
+        <p><strong>Requested on:</strong> {{ booking.created_at|date:'M d, Y H:i' }}</p>
+    </div>
+</div>
+{% endblock %}

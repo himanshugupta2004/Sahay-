@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Stats Row -->
+<div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-number text-primary">{{ bookings|length }}</div>
+            <div class="stat-label">Total Bookings</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-number text-success">{{ elders|length }}</div>
+            <div class="stat-label">Elderly Members</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-number text-warning">{{ medicines|length }}</div>
+            <div class="stat-label">Medicine Schedules</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-number text-info">{{ hired|length }}</div>
+            <div class="stat-label">Active Caregivers</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-3"><i class="bi bi-lightning-fill text-warning me-2"></i>Quick Actions</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'caregiver_list' %}" class="btn btn-primary">
+                        <i class="bi bi-search me-1"></i>Find Caregiver
+                    </a>
+                    <a href="{% url 'elder_add' %}" class="btn btn-success">
+                        <i class="bi bi-plus-circle me-1"></i>Add Elder
+                    </a>
+                    <a href="{% url 'medicine_add' %}" class="btn btn-warning">
+                        <i class="bi bi-capsule me-1"></i>Add Medicine
+                    </a>
+                    <a href="{% url 'user_bookings' %}" class="btn btn-info">
+                        <i class="bi bi-calendar-check me-1"></i>View All Bookings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Upcoming Bookings -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar2 me-2"></i>Upcoming Bookings</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if bookings %}
+                    <div class="list-group list-group-flush">
+                        {% for booking in bookings %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ booking.caregiver.user.get_full_name|default:booking.caregiver.user.username }}</h6>
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar3 me-1"></i>{{ booking.start_date }} to {{ booking.end_date }}
+                                    </small><br />
+                                    <small class="text-muted">
+                                        <i class="bi bi-clock me-1"></i>{{ booking.get_booking_type_display }}
+                                    </small>
+                                </div>
+                                <span class="badge bg-secondary">{{ booking.get_status_display }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="card-body text-center border-top">
+                        <a href="{% url 'user_bookings' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                {% else %}
+                    <div class="card-body text-center text-muted py-5">
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mt-2 mb-0">No bookings yet. Start by hiring a caregiver.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Medicine Reminders -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="bi bi-capsule me-2"></i>Medicine Schedules</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if medicines %}
+                    <div class="list-group list-group-flush">
+                        {% for medicine in medicines %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">{{ medicine.name }}</h6>
+                                        <small class="text-muted">
+                                            <i class="bi bi-person me-1"></i>{{ medicine.elder.name }}
+                                        </small><br />
+                                        <small class="text-muted">
+                                            <i class="bi bi-hourglass-split me-1"></i>{{ medicine.time|time:'H:i' }} | {{ medicine.dosage }}
+                                        </small>
+                                    </div>
+                                    {% if medicine.active %}
+                                        <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="card-body text-center border-top">
+                        <a href="{% url 'medicine_list' %}" class="btn btn-sm btn-outline-primary">Manage All</a>
+                    </div>
+                {% else %}
+                    <div class="card-body text-center text-muted py-5">
+                        <i class="bi bi-capsule" style="font-size: 2rem;"></i>
+                        <p class="mt-2 mb-0">No medicine schedules configured.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hired Caregivers -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-people-fill me-2"></i>Hired Caregivers</h5>
+            </div>
+            <div class="card-body">
+                {% if hired %}
+                    <div class="row">
+                        {% for caregiver in hired %}
+                            <div class="col-md-4 col-sm-6 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">
+                                        {{ caregiver.user.first_name|first|upper|default:'C' }}
+                                    </div>
+                                    <h6>{{ caregiver.user.get_full_name|default:caregiver.user.username }}</h6>
+                                    <small class="text-muted d-block mb-2">{{ caregiver.skills|truncatechars:40 }}</small>
+                                    <a href="{% url 'caregiver_detail' caregiver.pk %}" class="btn btn-sm btn-outline-primary">View Profile</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-3 mb-0">No caregivers hired yet. <a href="{% url 'caregiver_list' %}">Browse caregivers</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

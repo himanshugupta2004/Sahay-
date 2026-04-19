@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-5 col-sm-10">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h3 class="mb-0"><i class="bi bi-box-arrow-in-right me-2"></i>Welcome Back to SAHAY</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger" role="alert">
+                            {% for error in form.non_field_errors %}
+                                <i class="bi bi-exclamation-circle me-2"></i>{{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-person me-2"></i>Username</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="invalid-feedback d-block">{{ form.username.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label"><i class="bi bi-lock me-2"></i>Password</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <div class="invalid-feedback d-block">{{ form.password.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mb-3"><i class="bi bi-check-circle me-2"></i>Login</button>
+                </form>
+                <hr />
+                <div class="text-center">
+                    <p class="mb-3"><small>Don't have an account?</small></p>
+                    <a href="{% url 'register' %}" class="btn btn-outline-primary btn-sm me-2">
+                        <i class="bi bi-person-plus me-1"></i>Register as User
+                    </a>
+                    <a href="{% url 'caregiver_register' %}" class="btn btn-outline-success btn-sm">
+                        <i class="bi bi-person-heart me-1"></i>Register as Caregiver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

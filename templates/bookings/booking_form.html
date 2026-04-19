@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-calendar-plus me-2"></i>Book a Caregiver</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4 p-3 bg-light rounded">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">
+                            {{ caregiver.user.first_name|first|upper|default:'C' }}
+                        </div>
+                        <div>
+                            <h5 class="mb-0">{{ caregiver.user.get_full_name|default:caregiver.user.username }}</h5>
+                            <small class="text-muted">₹{{ caregiver.price_per_day }}/day</small>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-calendar-event me-2"></i>Booking Type</label>
+                        {{ form.booking_type }}
+                        {% if form.booking_type.errors %}<div class="invalid-feedback d-block">{{ form.booking_type.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><i class="bi bi-calendar-check me-2"></i>Start Date</label>
+                            {{ form.start_date }}
+                            {% if form.start_date.errors %}<div class="invalid-feedback d-block">{{ form.start_date.errors.0 }}</div>{% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><i class="bi bi-calendar-x me-2"></i>End Date</label>
+                            {{ form.end_date }}
+                            {% if form.end_date.errors %}<div class="invalid-feedback d-block">{{ form.end_date.errors.0 }}</div>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label"><i class="bi bi-pencil-square me-2"></i>Additional Notes</label>
+                        {{ form.notes }}
+                        {% if form.notes.errors %}<div class="invalid-feedback d-block">{{ form.notes.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mb-2">
+                        <i class="bi bi-check-circle me-2"></i>Send Booking Request
+                    </button>
+                    <a href="{% url 'caregiver_detail' caregiver.pk %}" class="btn btn-outline-secondary btn-lg w-100">
+                        <i class="bi bi-arrow-left me-2"></i>Back
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
